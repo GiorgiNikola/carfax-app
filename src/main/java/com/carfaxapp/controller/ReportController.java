@@ -1,6 +1,8 @@
 package com.carfaxapp.controller;
 
 
+import com.carfaxapp.dto.CarReportResponse;
+import com.carfaxapp.service.ReportService;
 import com.carfaxapp.service.VinCodeService;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,13 +13,14 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class ReportController {
     public VinCodeService vinCodeService;
+    public ReportService reportService;
 
     @GetMapping("/report/{vin}")
-    public String generateReport(@PathVariable String vin) {
+    public CarReportResponse generateReport(@PathVariable String vin) {
         if(vinCodeService.validateVinCode(vin)) {
-            return "Your report is generated!" + " vin: " + vin;
+            return reportService.generateReport(vin);
         } else {
-            return "Your vin code is not valid";
+            throw new IllegalArgumentException("Invalid vin");
         }
     }
 }
